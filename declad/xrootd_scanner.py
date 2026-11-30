@@ -13,9 +13,9 @@ class XRootDScanner(Logged):
     # generic xrootd server
     DefaultParseRE = r"^(?P<type>[a-z-])\S+\s+\S+\s+\S+\s+(?P<size>\d+)\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+(?P<path>\S+)$"
 
-    def __init__(self, server, config, scanner_name="scanner"):
+    def __init__(self, server, config, name="scanner"):
         Logged.__init__(self, f"XRootDScanner")
-        self.ScannerName = scanner_name
+        self.ScannerName = name
         self.Recursive = False
         self.Server = server
         self.lsCommandTemplate = config["ls_command_template"].replace("$server", self.Server)                

@@ -18,7 +18,7 @@ class Scanner(PyThread, Logged):
         scan_config = config[name]
         self.Interval = scan_config.get("interval", self.DefaultInterval)
         self.Server, self.Location = scan_config["server"], scan_config["location"]
-        self.XScanner = XRootDScanner(self.Server, scan_config)
+        self.XScanner = XRootDScanner(self.Server, scan_config, name=name)
         patterns = scan_config.get("filename_patterns") or scan_config.get("filename_pattern")
         if not patterns:
             raise ValueError("Filename patterns (filename_patterns) not found in the config file")
