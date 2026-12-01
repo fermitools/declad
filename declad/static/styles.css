@@ -58,23 +58,38 @@ textarea {
 body { 
     font-family: Arial, sans-serif;
     background-color: var(--de-emph-bg);
-    max-height: 98%;
     max-width: 98%;
-    height: 98%;
     width: 98%;
+    overflow: hidden;
+    max-height: 90%;
+    height: 90%;
 }
 
 .de_emph {
     background-color: var(--de-emph-bg);
     color: var(--de-emph-color);
+    font-style: italic;
+}
+
+.de_emph:hover {
+    background-color: var(--de-emph-bg) !important;
+}
+
+#title {
+    display: block;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+#title h1:before {
+   content: "🐿 "
 }
 
 #banner {
     display: block;
     width: 13em;
     position: absolute;
-    height: 100%;
-    top: 0;
+    /* height: 100%; */
+    top: 7ex;
 }
 
 #banner h5 {
@@ -152,12 +167,13 @@ body {
 #body {
     position: relative;
     left: 13em;
-    top: 1.3ex;
-    max-height: calc(100vh - 3.5ex);
+    /* top: 1.3ex;*/
+    top: 0;
+    max-height: calc(100vh - 1.5ex);
     max-width: calc(100vw - 20em);  
-    height: calc(100vh - 3.5ex)
+    height: calc(100vh - 1.5ex)
     min-height: 0;
-    padding: 2em;
+    padding: 0 2em 0 2em;
     background-color: var(--body-bg);
 }
 
@@ -177,8 +193,8 @@ body {
 }
 
 #content {
-    max-height: calc(100vh - 30ex);
-    height: calc(100vh - 30ex);
+    max-height: calc(100vh - 11ex);
+    height: calc(100vh - 11ex);
     min-height: 0;
     overflow: scroll;
     clear: both;
@@ -315,4 +331,4 @@ form table {
 #btn_charts:before { content: "📈 "; }
 #btn_quarantine:before { content: "😷 "; }
 #btn_input:before { content: "🗃 "; }
-#btn_config:before { content: "x: "; }
+#btn_config:before { content: "📄 "; }

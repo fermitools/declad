@@ -3,7 +3,8 @@
 <head>
 
 	<!-- <link rel="shortcut icon" href="{{GLOBAL_AppTopPath}}/static/images/favicon.png" type="image/x-icon"/> -->
-    <link rel="stylesheet href="{{GLOBAL_AppTopPath}}/static/styles.css" type="text/css"/> 
+   <link rel="stylesheet" href="{{GLOBAL_AppTopPath}}/static/styles.css">
+
     
     <!-- <script src="{{GLOBAL_URL_Prefix}}/static/js/request.js"></script> -->
     
@@ -26,7 +27,7 @@
     GLOBAL_User:  "{{GLOBAL_User}}"
 -->
 
-<div id="title" style="padding:30px 30px">
+<div id="title">
     <h1 class=title>{{GLOBAL_SiteTitle}}</h1>
 </div>
 
@@ -38,12 +39,12 @@
     	    <span id="btn_quarantine"><a class=button href="{{GLOBAL_URL_Prefix}}/quarantined">quarantined</a></span>
             <span id="btn_input"><a class=button href="{{GLOBAL_URL_Prefix}}/ls_input">input location</a></span>
             <span id="btn_config"><a class=button href="{{GLOBAL_URL_Prefix}}/config">configuration</a></span>
-            <span class="">all times in UTC</span>
+            <span class="de_emph">all times in UTC</span>
 </div>
 
 <div id="body">
 
-    <div id="headline" style="clear:both">
+    <div id="headline">
         {% if message is defined and message %}
             <p class=message>{{message}}</p>
         {% endif %}
@@ -52,7 +53,9 @@
         {% endif %}
     	<h2>{% block headline %}{% endblock %}</h2>
     </div>
-    <div id=content style="clear:both">{% block content %}{% endblock %}</div>
+    <div id=content style="clear:both">
+        {% block content %}{% endblock %}
+    </div>
 </div>	<!-- body -->
 
 <div id="version">Version: {{GLOBAL_Version}}</div>
