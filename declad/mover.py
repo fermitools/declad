@@ -7,7 +7,7 @@ except:
 import re
 import os
 from pythreader import PyThread, synchronized, Primitive, Task, TaskQueue
-from tools import runCommand
+from tools import runCommand, log_exceptions
 import json, hashlib, traceback, time, os, pprint, textwrap
 import rucio_client, metacat_client, d_samweb_client
 from d_samweb_client import SAMDeclarationError
@@ -21,6 +21,7 @@ from rucio.common.exception import DataIdentifierAlreadyExists, DuplicateRule, F
 from pythreader import version_info as pythreader_version_info
 #if pythreader_version_info < (2,15,0):
 #    raise ModuleNotFoundError("pythreader version 2.15.0 or newer is required")
+
 
 class MoverTask(Task, Logged):
     
@@ -115,6 +116,7 @@ class MoverTask(Task, Logged):
                 fields = re.split(r"\s+", line)
                 return int(fields[1])
 
+    @log_exceptions
     def run(self):
         # import a template_tags() routine if present, otherwise nothing local..
         try:
@@ -636,6 +638,7 @@ class MoverTask(Task, Logged):
         else:
             raise ValueError("Quarantine directory unspecified")
 
+
 class Manager(PyThread, Logged):
     
     DEFAULT_LOW_WATER_MARK = 5
@@ -759,6 +762,7 @@ class Manager(PyThread, Logged):
         nafter  = len(self.RecentTasks)
         self.log("purge_memory: known files before and after:", nbefore, nafter)
 
+    @log_exceptions
     def run(self):
         while not self.Stop:
             self.sleep(60)

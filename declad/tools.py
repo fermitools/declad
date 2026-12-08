@@ -1,4 +1,17 @@
 from pythreader import ShellCommand
+import functools, traceback
+
+def log_exceptions(f):
+    ''' decorator logging exceptions and not letting them past '''
+    @functools.wraps(f)
+    def wrapper( self,  *args, **kwargs ):
+        try:
+           return f( self, *args, **kwargs )
+        except Exception:
+           self.log(traceback.format_exc())
+           return None
+    return wrapper
+
 
 def to_bytes(s):    
     return s if isinstance(s, bytes) else s.encode("utf-8")

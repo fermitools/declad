@@ -1,5 +1,5 @@
 from pythreader import PyThread, synchronized, Primitive
-from tools import runCommand
+from tools import runCommand, log_exceptions
 import time, fnmatch, traceback
 from logs import Logged
 from xrootd_scanner import XRootDScanner
@@ -38,6 +38,7 @@ class Scanner(PyThread, Logged):
             ], None
 
         
+    @log_exceptions
     def run(self):
         while not self.Stop:
             data_files = {}         # name -> desc

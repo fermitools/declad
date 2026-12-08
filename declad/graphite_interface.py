@@ -1,5 +1,5 @@
 import pickle, time, struct, socket
-from tools import to_str, to_bytes
+from tools import to_str, to_bytes, log_exceptions
 from pythreader import PyThread
 from logs import Logged
 
@@ -117,6 +117,7 @@ class GraphiteSender(PyThread, Logged):
         PyThread.__init__(self, daemon=True)
         self.Stop = False
         
+    @log_exceptions
     def run(self):
         while not self.Stop:
             self.sleep(self.Interval)

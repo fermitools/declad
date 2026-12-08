@@ -2,6 +2,7 @@
 import pprint, time, threading, signal
 from mover import Manager
 from scanner import Scanner
+from tools import log_exceptions
 from local_scanner import LocalScanner
 from pythreader import PyThread, synchronized, Primitive, Task, TaskQueue
 from config import Config
@@ -50,6 +51,7 @@ class DeclaD(PyThread, Logged):
         self.Stop = True
         self.wakeup()
 
+    @log_exceptions
     def run(self):
         self.HistoryDB.start()
         for scanner_name in self.Scanners:
@@ -105,6 +107,7 @@ class ThreadMonitor(PyThread, Logged):
         PyThread.__init__(self, name="ThreadMonitor", daemon=True)
         self.Interval = interval
 
+    @log_exceptions
     def run(self):
         while True:
             time.sleep(self.Interval)

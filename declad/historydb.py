@@ -1,5 +1,6 @@
 import sqlite3, time, sys
 from logs import Logged
+from tools import log_exceptions
 from pythreader import Primitive, synchronized, PyThread
 
 class _Record(object):
@@ -34,6 +35,7 @@ class _HistoryDB(PyThread, Logged):
             self.DBConnection.close()
             self.DBConnection = None
     
+    @log_exceptions
     def run(self):
         self.log("started")
         while not self.Stop:
