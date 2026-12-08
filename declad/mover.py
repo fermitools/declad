@@ -15,7 +15,7 @@ from logs import Logged
 from xrootd_scanner import XRootDScanner
 from lfn2pfn import lfn2pfn
 from datetime import datetime, timezone
-from rucio.common.exception import DataIdentifierAlreadyExists, DuplicateRule, FileAlreadyExists
+from rucio.common.exception import DataIdentifierAlreadyExists, DuplicateRule, FileAlreadyExists, FileReplicaAlreadyExists
 
 
 from pythreader import version_info as pythreader_version_info
@@ -512,8 +512,14 @@ class MoverTask(Task, Logged):
                 # declare file replica to Rucio
                 drop_rse = self.RucioConfig["drop_rse"]
                 self.log(f"calling add_replica( {drop_rse}, {file_scope}, {filename}, {file_size}, {adler32_checksum})")
-                rclient.add_replica(drop_rse, file_scope, filename, file_size, adler32_checksum)
-                self.log(f"File replica declared in drop rse {drop_rse}")
+                try:    
+                    rclient.add_replica(drop_rse, file_scope, filename, file_size, adler32_checksum)
+                except FileReplicaAlreadyExists:
+                    self.log(f"File replica alredy exists in drop rse {drop_rse}")
+                except Exception as e:
+                    return self.quarantine(f"Error in adding Rucio replica {drop_rse} {file_scope}:{file_name}: {e}")
+                else:
+                    self.log(f"File replica declared in drop rse {drop_rse}")
 
                 # add the file to the dataset
                 try:
