@@ -2,14 +2,14 @@ from pythreader import ShellCommand
 import functools, traceback
 
 def log_exceptions(f):
-    ''' decorator logging exceptions and not letting them past '''
+    ''' decorator logging exceptions and re-raising '''
     @functools.wraps(f)
     def wrapper( self,  *args, **kwargs ):
         try:
            return f( self, *args, **kwargs )
         except Exception:
            self.log(traceback.format_exc())
-           return None
+           raise
     return wrapper
 
 
