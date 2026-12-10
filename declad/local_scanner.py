@@ -1,5 +1,5 @@
 from pythreader import PyThread
-from tools import runCommand
+from tools import runCommand, log_exceptions
 import time, fnmatch, traceback, re, stat, os.path
 from logs import Logged
 from file_descriptor import FileDescriptor
@@ -82,6 +82,7 @@ class LocalScanner(PyThread, Logged):
             if any(fnmatch.fnmatch(desc.Name, pattern) for pattern in self.FilenamePatterns + self.MetadataPatterns) 
         ], None
 
+    @log_exceptions
     def run(self):
         prev_data_files = {}
         extracted = set()
