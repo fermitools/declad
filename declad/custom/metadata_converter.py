@@ -405,6 +405,8 @@ class MetadataConverter:
                 converter = convert_runs_mc_sam
             if ck.startswith("application:"):
                 ck = ck.replace("application:", "")
+                if not "application" in res:
+                    res["application"] = {}
                 res["application"][ck] = converter(v)
             elif not ck == "run_type":
                 res[ck] = converter(v, md)
